@@ -77,6 +77,14 @@ BOOKS = [
       seo='Horses and Ponies Colouring Book for Girls 3–6', what='horses and ponies',
       blurb='36 sweet horses and ponies – a mommy and foal, pony rides, bath time, a horse show, a carousel horse and a unicorn pony.',
       inside='a Shetland pony, a mommy horse and her foal, a pony ride, bath time, braiding a mane, a horse show rosette, a carousel horse, a flying horse and a unicorn pony'),
+ dict(key='fairies', slug='fairy-colouring-book', title='My Fairy Colouring Book', brand='Made Very Sweet', line='girls',
+      seo='Fairy Colouring Book for Girls 3–6', what='fairies',
+      blurb='36 sweet, smiling fairies – flower fairies, the tooth fairy, a fairy tea party, a baby dragon and a sparkly fairy castle.',
+      inside='a flower fairy, a toadstool fairy, a rainbow fairy, a moon fairy, the tooth fairy, a fairy tea party, fairy school, a butterfly ride, a fairy unicorn, a baby dragon and a fairy village'),
+ dict(key='easter-bunnies', slug='easter-bunnies-colouring-book', title='My Easter Bunnies Colouring Book', brand='Made Very Sweet', line='girls',
+      seo='Easter Bunnies Colouring Book for Girls 3–6', what='Easter bunnies, chicks and eggs',
+      blurb='36 cute Easter and spring pictures – smiling bunnies, fluffy chicks, little lambs, an egg hunt and the Easter parade.',
+      inside='the Easter bunny, a bunny painting eggs, baby chicks, a lamb in the daisies, ducklings, an egg hunt, an Easter bonnet, a spring picnic, a bunny bakery and the Easter parade'),
  dict(key='sweet-christmas', slug='girls-christmas-colouring-book', title='My Sweet Christmas Colouring Book', brand='Made Very Sweet', line='girls', season='Christmas',
       seo='Christmas Colouring Book for Girls 3–6', what='Christmas pictures',
       blurb='36 cosy Christmas pictures – baking gingerbread, ice skating, the Sugar Plum Fairy and waiting for Santa.',
@@ -126,7 +134,7 @@ FOOT = '''  <div class="toast" id="toast" role="status" aria-live="polite"></div
       <div><a href="/terms.html">Terms, refunds &amp; privacy</a></div>
     </div>
   </footer>
-  <script src="/js/shop.js?v=20261111"></script>
+  <script src="/js/shop.js?v=20261127"></script>
   <script>document.getElementById('y').textContent = new Date().getFullYear(); wireAddButtons();</script>
 </body>
 </html>
