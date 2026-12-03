@@ -18,7 +18,9 @@
   document.getElementById('y').textContent = new Date().getFullYear();
 
   const pages = [];
-  BOOKS.forEach(b => { for (let n = 1; n <= SAMPLES_PER_BOOK; n++) pages.push({ id: `${b.key}-${n}`, key: b.key, n, book: b }); });
+  // Activity books (mazes, puzzles) are left out of the free colouring pack.
+  const PACK_BOOKS = BOOKS.filter(b => b.kind !== 'activity');
+  PACK_BOOKS.forEach(b => { for (let n = 1; n <= SAMPLES_PER_BOOK; n++) pages.push({ id: `${b.key}-${n}`, key: b.key, n, book: b }); });
   const pageById = Object.fromEntries(pages.map(p => [p.id, p]));
   let chosen = [];
 
@@ -42,7 +44,7 @@
 
   /* ---------- 1. page picker ---------- */
   function renderGroups(filter) {
-    const list = BOOKS.filter(b => filter === 'all' || b.line === filter);
+    const list = PACK_BOOKS.filter(b => filter === 'all' || b.line === filter);
     $('groups').innerHTML = list.map(b => `
       <div class="pack-group">
         <h3>${b.title} <a class="see" href="${b.url}">See all 36 →</a></h3>

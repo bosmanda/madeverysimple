@@ -85,6 +85,22 @@ BOOKS = [
       seo='Easter Bunny Colouring Book for Girls 3–6', what='Easter bunnies, chicks and lambs',
       blurb='36 cute Easter and spring pictures – smiling bunnies, fluffy chicks, little lambs, an egg hunt and the Easter parade.',
       inside='an Easter bunny, a bunny painting eggs, baby chicks, a lamb in the daisies, ducklings, an egg hunt, an Easter bonnet, a bunny bakery, a spring picnic and the Easter parade'),
+ dict(key='dinosaur-activity', slug='dinosaur-activity-book', title='My Dinosaur Activity Book', brand='Made Very Simple', line='boys', kind='activity',
+      seo='Dinosaur Activity Book for Kids 6–9', what='dinosaur puzzles and games',
+      blurb='57 dino puzzles and games for ages 6–9 – mazes, word searches, dot-to-dots, secret codes, sudoku, dino maths and 6 realistic dinosaur colouring pages.',
+      inside='10 mazes, 8 word searches, 6 dot-to-dots, 12 dino sudoku puzzles, secret codes, word scrambles, dino maths, spot the difference, colour by number, grid drawing and 6 realistic dinosaur colouring pages with fun facts'),
+ dict(key='space-activity', slug='space-adventure-activity-book', title='My Space Adventure Activity Book', brand='Made Very Simple', line='boys', kind='activity',
+      seo='Space Activity Book for Kids 6–9', what='space puzzles and games',
+      blurb='57 out-of-this-world puzzles for ages 6–9 – rocket mazes, planet word searches, dot-to-dots, secret alien codes, space sudoku and space maths.',
+      inside='10 mazes, 8 word searches, 6 dot-to-dots, 12 space sudoku puzzles, secret alien codes, word scrambles, space maths, spot the difference, colour by number, grid drawing and pages to draw your own rocket, alien and planet'),
+ dict(key='unicorn-activity', slug='unicorn-activity-book', title='My Unicorn Activity Book', brand='Made Very Sweet', line='girls', kind='activity',
+      seo='Unicorn Activity Book for Girls 6–9', what='unicorn puzzles and games',
+      blurb='57 magical puzzles and games for girls 6–9 – rainbow mazes, word searches, dot-to-dots, secret unicorn codes, sudoku and 6 sweet colouring pages.',
+      inside='10 mazes, 8 word searches, 6 dot-to-dots, 12 sudoku puzzles, secret unicorn codes, word scrambles, magic maths, spot the difference, colour by number, grid drawing and 6 sweet unicorn colouring pages'),
+ dict(key='mermaid-activity', slug='mermaid-activity-book', title='My Mermaid Activity Book', brand='Made Very Sweet', line='girls', kind='activity',
+      seo='Mermaid Activity Book for Girls 6–9', what='mermaid puzzles and games',
+      blurb='57 ocean puzzles and games for girls 6–9 – sea mazes, word searches, dot-to-dots, secret mermaid codes, sudoku and 6 sweet colouring pages.',
+      inside='10 mazes, 8 word searches, 6 dot-to-dots, 12 sudoku puzzles, secret mermaid codes, word scrambles, sea maths, spot the difference, colour by number, grid drawing and 6 sweet mermaid colouring pages'),
  dict(key='sweet-christmas', slug='girls-christmas-colouring-book', title='My Sweet Christmas Colouring Book', brand='Made Very Sweet', line='girls', season='Christmas',
       seo='Christmas Colouring Book for Girls 3–6', what='Christmas pictures',
       blurb='36 cosy Christmas pictures – baking gingerbread, ice skating, the Sugar Plum Fairy and waiting for Santa.',
@@ -92,6 +108,16 @@ BOOKS = [
 ]
 by = {b['key']: b for b in BOOKS}
 e = html.escape
+TICKS_COL = """
+          <li>36 big, bold pictures, each with its name at the top</li>
+          <li>Made for {who} aged 3–6: thick lines and large areas to colour</li>
+          <li>Printable A4 PDF with front and back cover – about 10 MB</li>
+          <li>Print as many copies as you like for your family or one classroom</li>"""
+TICKS_ACT = """
+          <li>57 puzzles and games: mazes, word searches, dot-to-dots, secret codes, sudoku and more</li>
+          <li>Made for ages 6–9, from easy to tricky, with answers at the back</li>
+          <li>Printable A4 PDF with front and back cover</li>
+          <li>Print as many copies as you like for your family or one classroom</li>"""
 
 HEAD = '''<!doctype html>
 <html lang="en-ZA">
@@ -144,10 +170,11 @@ def url(b): return f'{SITE}/colouring-books/{b["slug"]}/'
 def path(b): return f'/colouring-books/{b["slug"]}/'
 
 def card(b):
-    rib = f'<span class="ribbon">{b["season"]}</span>' if b.get('season') else ''
+    rib_text = b.get('season') or ''
+    rib = f'<span class="ribbon">{rib_text}</span>' if rib_text else ''
     return f'''<article class="book" id="{b["key"]}" data-line="{b["line"]}">
     <a class="book-cover" href="{path(b)}" aria-label="See inside {e(b["title"])}">
-      <img src="/books/{b["key"]}.jpg" alt="{e(b["title"])} cover – printable colouring book for kids" width="600" height="776" loading="lazy">{rib}
+      <img src="/books/{b["key"]}.jpg" alt="{e(b["title"])} cover – printable {"activity" if b.get("kind") == "activity" else "colouring"} book for kids" width="600" height="776" loading="lazy">{rib}
     </a>
     <div class="book-body">
       <div class="book-brand">by {b["brand"]}</div>
@@ -171,8 +198,10 @@ def mixed():
 
 def book_page(b):
     who = 'girls' if b['line']=='girls' else 'kids'
+    act = b.get('kind') == 'activity'
+    ages, amin, amax = ('6–9', 6, 9) if act else ('3–6', 3, 6)
     title = f'{b["seo"]} | Printable PDF'
-    tail = f' Printable PDF for {who} aged 3–6 – R{PRICE}, instant download.'
+    tail = f' Printable PDF for {who} aged {ages} – R{PRICE}, instant download.'
     short = b['blurb'].rstrip('.')
     while len(short) + len(tail) + 1 > 172 and ', ' in short:   # keep Google's snippet short: drop list items from the end
         short = short.rsplit(', ', 1)[0]
@@ -185,7 +214,7 @@ def book_page(b):
         "name": b['title'] + ' (Printable PDF)', "description": desc,
         "image": [img] + [f'{SITE}/books/{b["key"]}-sample{n}.jpg' for n in (1,2,3)],
         "sku": b['key'], "brand": {"@type": "Brand", "name": b['brand']},
-        "audience": {"@type": "PeopleAudience", "suggestedMinAge": 3, "suggestedMaxAge": 6},
+        "audience": {"@type": "PeopleAudience", "suggestedMinAge": amin, "suggestedMaxAge": amax},
         "offers": {"@type": "Offer", "url": url(b), "price": f"{PRICE}.00", "priceCurrency": "ZAR",
                    "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
                    "seller": {"@type": "Organization", "name": "Made Very Simple"},
@@ -213,30 +242,26 @@ def book_page(b):
         <div class="book-brand">by {b["brand"]}{(" · " + b["season"]) if b.get("season") else ""}</div>
         <h1>{e(b["title"])}</h1>
         <p class="lead">{e(b["blurb"])}</p>
-        <ul class="ticks">
-          <li>36 big, bold pictures, each with its name at the top</li>
-          <li>Made for {who} aged 3–6: thick lines and large areas to colour</li>
-          <li>Printable A4 PDF with front and back cover – about 10 MB</li>
-          <li>Print as many copies as you like for your family or one classroom</li>
+        <ul class="ticks">{TICKS_ACT if act else TICKS_COL.format(who=who)}
         </ul>
         <div class="book-buy big">
           <span class="price">R{PRICE}</span>
           <button class="btn add" data-add="{b["key"]}" type="button">Add to cart</button>
-          <a class="btn ghost amazon" href="{SERIES[b["line"]]}" target="_blank" rel="sponsored noopener">Buy at Amazon</a>
+          {"" if act else f'<a class="btn ghost amazon" href="{SERIES[b["line"]]}" target="_blank" rel="sponsored noopener">Buy at Amazon</a>'}
         </div>
         <p class="small-note">Instant download after paying with PayFast. We email you the link too.</p>
-        <p class="small-note">"Buy at Amazon" opens our printed paperback series on Amazon (affiliate link – we may earn a small commission).</p>
+        {"" if act else '<p class="small-note">"Buy at Amazon" opens our printed paperback series on Amazon (affiliate link – we may earn a small commission).</p>'}
       </div>
     </section>
     <section class="prose" style="padding:24px 0 0;max-width:72ch">
       <h2>What's inside</h2>
-      <p>This printable colouring book is full of {e(b["what"])} – 36 pictures for {who} aged 3 to 6, including {e(b["inside"])}. Every picture has thick, clear outlines and big shapes, so little hands can colour with crayons, pencils or markers.</p>
-      <p>After you pay, you download a single A4 PDF straight away. Print the whole book or just your favourite pages, as often as you like – perfect for rainy days, road trips, birthday parties, preschool and the classroom.</p>
+      {f'<p>This printable activity book is packed with {e(b["what"])} for {who} aged 6 to 9: {e(b["inside"])}. There are games to play with a friend, a progress trail, a certificate to fill in and all the answers at the back.</p>' if act else f'<p>This printable colouring book is full of {e(b["what"])} – 36 pictures for {who} aged 3 to 6, including {e(b["inside"])}. Every picture has thick, clear outlines and big shapes, so little hands can colour with crayons, pencils or markers.</p>'}
+      <p>After you pay, you download a single A4 PDF straight away. Print the whole book or just your favourite pages, as often as you like – perfect for rainy days, road trips, birthday parties, {"school holidays" if act else "preschool"} and the classroom.</p>
     </section>
     <section>
-      <div class="section-head"><h2>A peek inside</h2><p>3 of the 36 pictures</p></div>
+      <div class="section-head"><h2>A peek inside</h2><p>3 of the {"57 activities" if act else "36 pictures"}</p></div>
       <div class="samples">
-        {"".join(f'<img src="/books/{b["key"]}-sample{n}.jpg" alt="Sample colouring page {n} from {e(b["title"])}" width="408" height="528" loading="lazy">' for n in (1,2,3))}
+        {"".join(f'<img src="/books/{b["key"]}-sample{n}.jpg" alt="Sample {"activity" if act else "colouring"} page {n} from {e(b["title"])}" width="408" height="528" loading="lazy">' for n in (1,2,3))}
       </div>
     </section>
     <section>
